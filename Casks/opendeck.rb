@@ -1,9 +1,9 @@
 cask "opendeck" do
   arch arm: "aarch64", intel: "x64"
 
-  version "2.14.2"
-  sha256 arm:   "cb8e4592210e895abfaa92bc7093a07df4a7caa6e45745f711a5c466cb014da4",
-         intel: "b5f9c75f1a8c0503726bb8f56815b659148c1f80808ef72b1f17a49e10e44b27"
+  version "2.14.3"
+  sha256 arm:   "7f983903b70b09adfc6d5640f087ae85bd67c25e3e56a98e7d1487b050886c99",
+         intel: "583eb8386c1302d4a7c9ba93d2303ba8f193ca109908d305a0ec7355385ad349"
 
   url "https://github.com/nekename/OpenDeck/releases/download/v#{version}/OpenDeck_#{version}_#{arch}.dmg"
   name "OpenDeck"
