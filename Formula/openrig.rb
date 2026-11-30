@@ -3,8 +3,8 @@ class Openrig < Formula
 
   desc "Persistent teams of Claude Code, Codex and Pi agents with shared context"
   homepage "https://openrig.dev"
-  url "https://registry.npmjs.org/@openrig/cli/-/cli-0.7.25.tgz"
-  sha256 "b1c566846f3244c82bc036849b84a3ac04518c2e45aef9568f48b169a23f126c"
+  url "https://registry.npmjs.org/@openrig/cli/-/cli-0.7.26.tgz"
+  sha256 "4d80b7a36438b7139ea9a8f34d4ba8f79c58cdf8a08e75fd758da0e452f31bf2"
   license "Apache-2.0"
 
   # Upstream supports Node 22 and 24 only. Homebrew's `node` is newer.
