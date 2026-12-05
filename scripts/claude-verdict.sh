@@ -10,7 +10,7 @@ verdict="${VERDICT:-}"
 summary_file="${GITHUB_STEP_SUMMARY:-/dev/null}"
 
 if ! approve="$(jq -r '.approve | if type == "boolean" then tostring else error("no approve") end' \
-   <<<"${verdict}" 2>/dev/null)" || [[ -z "${approve}" ]]
+  <<<"${verdict}" 2>/dev/null)" || [[ -z "${approve}" ]]
 then
   echo "::error::Claude returned no valid verdict"
   exit 1

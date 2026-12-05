@@ -29,18 +29,19 @@ brew trust temikus/tap
 | Formula | Version | Description | Install |
 |---------|---------|-------------|---------|
 | [ds4](https://github.com/antirez/ds4) | v0.0.20261103.1555 | DeepSeek V4, GLM and Qwen local inference engine for Apple Silicon | `brew install temikus/tap/ds4` |
-| [fx](https://github.com/vercel-labs/fx) | v0.0.17 | Tiny, open, embeddable, native coding agent | `brew install temikus/tap/fx` |
-| [herdr-core](https://herdr.dev) | v0.1.21 | Run programs and coding agents in terminals that stay alive | `brew install temikus/tap/herdr-core` |
-| [maki](https://maki.sh) | v0.7.3 | AI coding agent for the terminal, extendable by neovim-like Lua plugins | `brew install temikus/tap/maki` |
-| [openrig](https://openrig.dev) | v0.7.19 | Persistent teams of Claude Code, Codex and Pi agents with shared context | `brew install temikus/tap/openrig` |
+| [fx](https://github.com/vercel-labs/fx) | v0.0.18 | Tiny, open, embeddable, native coding agent | `brew install temikus/tap/fx` |
+| [herdr-core](https://herdr.dev) | v0.1.22 | Run programs and coding agents in terminals that stay alive | `brew install temikus/tap/herdr-core` |
+| [maki](https://maki.sh) | v0.7.4 | AI coding agent for the terminal, extendable by neovim-like Lua plugins | `brew install temikus/tap/maki` |
+| [open-claude-artifacts](https://github.com/maxritter/open-claude-artifacts) | v2.0.0 | CLI and agent skills to create, render and sync Claude Artifacts | `brew install temikus/tap/open-claude-artifacts` |
+| [openrig](https://openrig.dev) | v0.7.26 | Persistent teams of Claude Code, Codex and Pi agents with shared context | `brew install temikus/tap/openrig` |
 
 ## Casks
 
 | Cask | Version | Description | Install |
 |------|---------|-------------|---------|
-| [agent-orchestrator](https://useao.dev/) | v0.15.3 | Run and supervise teams of coding agents | `brew install --cask temikus/tap/agent-orchestrator` |
-| [opendeck](https://github.com/nekename/OpenDeck) | v2.14.2 | Stream Deck software with support for Elgato plugins | `brew install --cask temikus/tap/opendeck` |
-| [openrig-app](https://github.com/Temikus/openrig-app) | v0.1.0 | See what each agent seat in an OpenRig rig is doing and act on it | `brew install --cask temikus/tap/openrig-app` |
+| [agent-orchestrator](https://useao.dev/) | v0.15.8 | Run and supervise teams of coding agents | `brew install --cask temikus/tap/agent-orchestrator` |
+| [opendeck](https://github.com/nekename/OpenDeck) | v2.14.3 | Stream Deck software with support for Elgato plugins | `brew install --cask temikus/tap/opendeck` |
+| [openrig-app](https://github.com/Temikus/openrig-app) | v0.3.1 | See what each agent seat in an OpenRig rig is doing and act on it | `brew install --cask temikus/tap/openrig-app` |
 
 ## Maintenance
 

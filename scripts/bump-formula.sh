@@ -6,6 +6,8 @@
 #   --verify: verify the current formula matches the given tag (no changes)
 
 set -euo pipefail
+# Fail inside $(...) too. Needs bash 4.4+; on macOS's bash 3.2 this is a no-op.
+shopt -s inherit_errexit 2>/dev/null || true
 
 FORMULA_NAME="${1:-}"
 TAG="${2:-}"
@@ -44,14 +46,16 @@ if [[ "${VERIFY}" == "true" ]]
 then
   ORIGINAL=$(mktemp)
   cp "${FORMULA_FILE}" "${ORIGINAL}"
-  restore_formula() {
+  restore_formula()
+  {
     cp "${ORIGINAL}" "${FORMULA_FILE}"
     rm -f "${ORIGINAL}"
   }
   trap restore_formula EXIT
 fi
 
-finish() {
+finish()
+{
   if [[ "${VERIFY}" == "true" ]]
   then
     if diff -u "${ORIGINAL}" "${FORMULA_FILE}"
@@ -66,7 +70,8 @@ finish() {
   echo "Bumped ${FORMULA_NAME} to ${TAG}"
 }
 
-sha256_of_stdin() {
+sha256_of_stdin()
+{
   if command -v sha256sum >/dev/null 2>&1
   then
     sha256sum | awk '{print $1}'
@@ -191,7 +196,8 @@ then
   BRANCH=$(sed -n 's|^  head ".*", branch: "\(.*\)"$|\1|p' "${FORMULA_FILE}" | head -1)
   BRANCH="${BRANCH:-main}"
 
-  github_api() {
+  github_api()
+  {
     if [[ -n "${GH_TOKEN:-}" ]]
     then
       curl -fsSL -H "Authorization: Bearer ${GH_TOKEN}" "https://api.github.com/repos/${UPSTREAM_REPO}/$1"
@@ -319,9 +325,14 @@ fi
 
 echo "Updating checksums for: ${ASSETS[*]}"
 
-# Some projects publish one sha256sums.txt for the whole release, others a
+# Some projects publish one sums file for the whole release, others a
 # .sha256 next to each asset. Try both before falling back to downloading.
-SUMS_FILE=$(curl -fsSL "https://github.com/${UPSTREAM_REPO}/releases/download/${TAG}/sha256sums.txt" 2>/dev/null || true)
+SUMS_FILE=""
+for sums_name in sha256sums.txt SHA256SUMS
+do
+  SUMS_FILE=$(curl -fsSL "https://github.com/${UPSTREAM_REPO}/releases/download/${TAG}/${sums_name}" 2>/dev/null || true)
+  [[ -n "${SUMS_FILE}" ]] && break
+done
 
 for asset in "${ASSETS[@]}"
 do
