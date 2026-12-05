@@ -9,6 +9,8 @@
 # with either `sha256 "<sum>"` or `sha256 arm: "<sum>", intel: "<sum>"`.
 
 set -euo pipefail
+# Fail inside $(...) too. Needs bash 4.4+; on macOS's bash 3.2 this is a no-op.
+shopt -s inherit_errexit 2>/dev/null || true
 
 CASK_NAME="${1:-}"
 TAG="${2:-}"
@@ -56,7 +58,8 @@ TAG_SUFFIX="${TAG_TEMPLATE#*'#{version}'}"
 echo "Cask: ${CASK_NAME}"
 echo "Upstream: ${UPSTREAM_REPO}"
 
-api() {
+api()
+{
   local auth=()
   if [[ -n "${GH_TOKEN:-}" ]]
   then
@@ -90,14 +93,16 @@ then
   echo "Verifying cask matches ${TAG}..."
   ORIGINAL=$(mktemp)
   cp "${CASK_FILE}" "${ORIGINAL}"
-  restore_cask() {
+  restore_cask()
+  {
     cp "${ORIGINAL}" "${CASK_FILE}"
     rm -f "${ORIGINAL}"
   }
   trap restore_cask EXIT
 fi
 
-sha256_of_stdin() {
+sha256_of_stdin()
+{
   if command -v sha256sum >/dev/null 2>&1
   then
     sha256sum | awk '{print $1}'
@@ -106,7 +111,8 @@ sha256_of_stdin() {
   fi
 }
 
-checksum_for() {
+checksum_for()
+{
   local asset="$1" sum
   # GitHub computes digests for assets uploaded since mid-2025; older ones have null
   sum=$(jq -r --arg name "${asset}" '.assets[] | select(.name == $name) | .digest // empty' <<<"${RELEASE_JSON}")
@@ -124,7 +130,8 @@ checksum_for() {
   echo "${sum}"
 }
 
-asset_for() {
+asset_for()
+{
   local asset="${ASSET_TEMPLATE//'#{version}'/${VERSION}}"
   echo "${asset//'#{arch}'/$1}"
 }

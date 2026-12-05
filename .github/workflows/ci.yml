@@ -36,8 +36,8 @@ jobs:
         id: formula-changes
         if: github.event_name == 'pull_request'
         run: |
-          if git diff --name-only "${{ github.event.pull_request.base.sha }}" HEAD \
-            | grep -qE '^Formula/.*\.rb$'; then
+          if grep -qE '^Formula/.*\.rb$' \
+            < <(git diff --name-only "${{ github.event.pull_request.base.sha }}" HEAD); then
             echo "changed=true" >> "$GITHUB_OUTPUT"
           else
             echo "changed=false" >> "$GITHUB_OUTPUT"
