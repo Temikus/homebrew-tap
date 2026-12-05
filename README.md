@@ -32,7 +32,6 @@ brew trust temikus/tap
 | [fx](https://github.com/vercel-labs/fx) | v0.0.18 | Tiny, open, embeddable, native coding agent | `brew install temikus/tap/fx` |
 | [herdr-core](https://herdr.dev) | v0.1.22 | Run programs and coding agents in terminals that stay alive | `brew install temikus/tap/herdr-core` |
 | [maki](https://maki.sh) | v0.7.4 | AI coding agent for the terminal, extendable by neovim-like Lua plugins | `brew install temikus/tap/maki` |
-| [open-claude-artifacts](https://github.com/maxritter/open-claude-artifacts) | v2.0.0 | CLI and agent skills to create, render and sync Claude Artifacts | `brew install temikus/tap/open-claude-artifacts` |
 | [openrig](https://openrig.dev) | v0.7.26 | Persistent teams of Claude Code, Codex and Pi agents with shared context | `brew install temikus/tap/openrig` |
 
 ## Casks
