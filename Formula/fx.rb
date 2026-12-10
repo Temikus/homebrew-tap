@@ -10,23 +10,23 @@ class Fx < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/vercel-labs/fx/releases/download/v0.0.19/fx-macos-aarch64.tar.gz"
-      sha256 "851a53a0c1a9028bb63a4ecd15ba96c5e97bda91e239e3a7995a33a7f112fcb0"
+      url "https://github.com/vercel-labs/fx/releases/download/v0.0.20/fx-macos-aarch64.tar.gz"
+      sha256 "b0a2a869349ddbbefd6d1002e2a80f14ee89ab9e9d4c310a400fbd6a23260b65"
     end
     on_intel do
-      url "https://github.com/vercel-labs/fx/releases/download/v0.0.19/fx-macos-x86_64.tar.gz"
-      sha256 "7bea67e3908d9c0ad7b1802529cb548e033ebbd16af4c102cc233ccb7f8cecc3"
+      url "https://github.com/vercel-labs/fx/releases/download/v0.0.20/fx-macos-x86_64.tar.gz"
+      sha256 "d79075bcc168e15dcb79463dd4b067e1202809f927507f36f980a57962f76ec6"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/vercel-labs/fx/releases/download/v0.0.19/fx-linux-aarch64.tar.gz"
-      sha256 "0781ca3ff5e343daa8a19d0f4e608dccdb16f34bd107444ecb06ae22284981d7"
+      url "https://github.com/vercel-labs/fx/releases/download/v0.0.20/fx-linux-aarch64.tar.gz"
+      sha256 "cbe0e41a57e031d841f333a83ca18acc3dd0a33943ecbe91a428420a6adb72c8"
     end
     on_intel do
-      url "https://github.com/vercel-labs/fx/releases/download/v0.0.19/fx-linux-x86_64.tar.gz"
-      sha256 "dd581d9b359150843351428a43fb69bd7837fc94598059c3b4878a638a264cc6"
+      url "https://github.com/vercel-labs/fx/releases/download/v0.0.20/fx-linux-x86_64.tar.gz"
+      sha256 "20bd61ac3d0558344d540f114d05088fc9f9f4cfeacfed394e785c9ac5af684a"
     end
   end
 
