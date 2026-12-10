@@ -1,9 +1,9 @@
 class Ds4 < Formula
   desc "DeepSeek V4, GLM and Qwen local inference engine for Apple Silicon"
   homepage "https://github.com/antirez/ds4"
-  url "https://github.com/antirez/ds4/archive/807d81acad0eef16bf07fd2b15bc2c502b68e5e3.tar.gz"
-  version "0.0.20261208.1444"
-  sha256 "f4e7811779e36f83964dbec73db665b532c7e81e2c364b21c7b95771439fb8be"
+  url "https://github.com/antirez/ds4/archive/68112aaa8e8edefd8657d7f7a648c8f98666ed12.tar.gz"
+  version "0.0.20261209.0935"
+  sha256 "a8f5efaca3e99e938ecdcdfa70f72ce60478a0ca3e48875319497f55d47aba89"
   license "MIT"
   head "https://github.com/antirez/ds4.git", branch: "main"
 
