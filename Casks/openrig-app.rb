@@ -1,6 +1,6 @@
 cask "openrig-app" do
-  version "0.6.0"
-  sha256 "544627ddd33e1e45b0f5e2d012ae13bb9fb1277f825f3111e610a95b283b6a3d"
+  version "0.6.2"
+  sha256 "5cd5ef2ea9e674c0f6a0714dc07fccffe8afd4ee491bb1d2825d1a42b482d94b"
 
   url "https://github.com/Temikus/openrig-app/releases/download/v#{version}/OpenRig-#{version}.dmg"
   name "OpenRig"
