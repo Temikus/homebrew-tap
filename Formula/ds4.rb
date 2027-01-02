@@ -1,9 +1,9 @@
 class Ds4 < Formula
   desc "DeepSeek V4, GLM and Qwen local inference engine for Apple Silicon"
   homepage "https://github.com/antirez/ds4"
-  url "https://github.com/antirez/ds4/archive/dd23541a2df726dae82fbba1cbb4fb233a6e5f02.tar.gz"
-  version "0.0.20261219.1108"
-  sha256 "b16525aa9f6f7385ead55d4bb43c46d236d46313727ed7b36dedd60f4d031889"
+  url "https://github.com/antirez/ds4/archive/18495dccf94a1f15c5e3442437dcfc01f1649859.tar.gz"
+  version "0.0.20261230.1413"
+  sha256 "ba0db2120f57812329eeca4f0fce9e0080ecb738a9a3a25c95298de0f1ccde84"
   license "MIT"
   head "https://github.com/antirez/ds4.git", branch: "main"
 
@@ -44,21 +44,27 @@ class Ds4 < Formula
     libexec.install "download_model.sh" => "ds4-download-model"
     bin.install_symlink libexec/"ds4-download-model"
 
-    # The downloader's help has a "Targets:" section of "  name" lines, each
-    # followed by an indented paragraph. Print the name and the first sentence.
+    # The downloader's help lists each model as "  ds4-download-model NAME",
+    # followed by an indented paragraph. Print the name and the first sentence,
+    # plus the file size when the paragraph starts with one.
     # Fall back to the full help if that layout changes.
     (bin/"ds4-list-models").write <<~SH
       #!/bin/sh
       help=$("#{opt_libexec}/ds4-download-model" --help) || exit
       list=$(printf '%s\\n' "$help" | awk '
         function flush() {
-          if (name != "") { sub(/\\. .*/, ".", desc); printf "%-30s %s\\n", name, desc }
+          if (name != "") {
+            size = ""
+            if (match(desc, /^[0-9.]+ GiB\\. /)) {
+              size = substr(desc, 1, RLENGTH); desc = substr(desc, RLENGTH + 1)
+            }
+            sub(/\\. .*/, ".", desc); printf "%-30s %s%s\\n", name, size, desc
+          }
           name = ""; desc = ""
         }
-        /^Targets:/ { t = 1; next }
-        /^[A-Za-z]/ { flush(); t = 0 }
-        t && /^  [a-z0-9]/ { flush(); name = substr($0, 3); next }
-        t && /^       / { sub(/^ +/, ""); desc = desc (desc == "" ? "" : " ") $0 }
+        /^  ds4-download-model [a-z0-9.-]+$/ { flush(); name = $2; next }
+        name != "" && /^       / { sub(/^ +/, ""); desc = desc (desc == "" ? "" : " ") $0; next }
+        { flush() }
         END { flush() }
       ')
       if [ -n "$list" ]; then printf '%s\\n' "$list"; else printf '%s\\n' "$help"; fi
