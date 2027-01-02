@@ -50,11 +50,7 @@ jobs:
       # existing formulae without a bottle for the runner, i.e. all of ours.
       - name: Fail on ignored test-bot steps
         if: github.event_name == 'pull_request' && steps.formula-changes.outputs.changed == 'true'
-        run: |
-          if ! grep -qx 'All steps passed!' steps_output.txt; then
-            cat steps_output.txt
-            exit 1
-          fi
+        run: ./scripts/check-skipped-formulae.sh
 
   cask:
     name: Cask audit and install

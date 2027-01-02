@@ -41,11 +41,7 @@ jobs:
 
       # test-bot exits 0 when it downgrades failures of unbottled formulae to "ignored"
       - name: Fail on ignored test-bot steps
-        run: |
-          if ! grep -qx 'All steps passed!' steps_output.txt; then
-            cat steps_output.txt
-            exit 1
-          fi
+        run: ./scripts/check-skipped-formulae.sh
 
       - name: Run brew audit --strict --online on all formulae
         run: |
