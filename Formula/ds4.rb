@@ -44,21 +44,27 @@ class Ds4 < Formula
     libexec.install "download_model.sh" => "ds4-download-model"
     bin.install_symlink libexec/"ds4-download-model"
 
-    # The downloader's help has a "Targets:" section of "  name" lines, each
-    # followed by an indented paragraph. Print the name and the first sentence.
+    # The downloader's help lists each model as "  ds4-download-model NAME",
+    # followed by an indented paragraph. Print the name and the first sentence,
+    # plus the file size when the paragraph starts with one.
     # Fall back to the full help if that layout changes.
     (bin/"ds4-list-models").write <<~SH
       #!/bin/sh
       help=$("#{opt_libexec}/ds4-download-model" --help) || exit
       list=$(printf '%s\\n' "$help" | awk '
         function flush() {
-          if (name != "") { sub(/\\. .*/, ".", desc); printf "%-30s %s\\n", name, desc }
+          if (name != "") {
+            size = ""
+            if (match(desc, /^[0-9.]+ GiB\\. /)) {
+              size = substr(desc, 1, RLENGTH); desc = substr(desc, RLENGTH + 1)
+            }
+            sub(/\\. .*/, ".", desc); printf "%-30s %s%s\\n", name, size, desc
+          }
           name = ""; desc = ""
         }
-        /^Targets:/ { t = 1; next }
-        /^[A-Za-z]/ { flush(); t = 0 }
-        t && /^  [a-z0-9]/ { flush(); name = substr($0, 3); next }
-        t && /^       / { sub(/^ +/, ""); desc = desc (desc == "" ? "" : " ") $0 }
+        /^  ds4-download-model [a-z0-9.-]+$/ { flush(); name = $2; next }
+        name != "" && /^       / { sub(/^ +/, ""); desc = desc (desc == "" ? "" : " ") $0; next }
+        { flush() }
         END { flush() }
       ')
       if [ -n "$list" ]; then printf '%s\\n' "$list"; else printf '%s\\n' "$help"; fi
